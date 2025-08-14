@@ -1,40 +1,27 @@
 import { useEffect, useState } from "react";
-import Digit from "./components/Digit";
-import Clock from "./components/Clock";
+import Warning from "./components/Warning";
+import Toggle from "./components/Toggle";
 
 const App = () => {
-  const [time, setTime] = useState(new Date());
+  const [size, setSize] = useState<null | number>(null);
 
   useEffect(() => {
-    const interval = setInterval(() => setTime(new Date()), 1000);
-    return () => clearInterval(interval);
+    if (window) {
+      window.onresize = () => {
+        setSize(window.innerWidth);
+      };
+      setSize(window.innerWidth);
+    }
   }, []);
-
-  const seconds = time.getSeconds();
-  const minutes = time.getMinutes();
-  const hours = time.getHours() % 12;
-
-  return (
-    <div className="bg-amber-50 w-full min-h-screen flex justify-center items-center gap-x-2">
-      <div className="absolute scale-1300 opacity-15">
-        <Clock />
-      </div>
-      <div className="flex flex-col gap-2">
-        <div className="flex border-4 border-slate-900">
-          <Digit num={Math.floor(hours / 10)} />
-          <Digit num={hours % 10} />
-        </div>
-        <div className="flex border-4 border-slate-900">
-          <Digit num={Math.floor(minutes / 10)} />
-          <Digit num={minutes % 10} />
-        </div>
-      </div>
-      <div className="border-4 border-slate-900 flex flex-col gap-y-4">
-        <Digit num={Math.floor(seconds / 10)} />
-        <Digit num={seconds % 10} />
-      </div>
-    </div>
-  );
+  if (size && size >= 1000) {
+    return (
+      <>
+        <Toggle />
+      </>
+    );
+  } else {
+    return <Warning />;
+  }
 };
 
 export default App;

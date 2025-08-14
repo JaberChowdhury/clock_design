@@ -1,7 +1,19 @@
 @import "tailwindcss";
+@font-face {
+  font-family: "ClashOfClans";
+  src: url("https://dl.dropbox.com/scl/fi/hiocdpx9ogastxba61vjh/Clash-of-clans-font.otf?rlkey=8t5pr8sg0eb10b1sbur6yv7u2&e=1&st=rwf7lshb&dl=0")
+    format("opentype");
+  font-weight: normal;
+  font-style: normal;
+}
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  font-family: "ClashOfClans", sans-serif;
   transition: all 0.3s;
+}
+body {
+  @apply bg-amber-50;
 }

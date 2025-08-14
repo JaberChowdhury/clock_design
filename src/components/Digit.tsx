@@ -9,7 +9,9 @@ interface PropsType {
 const Digit = ({ num }: PropsType) => {
   let c = -1;
   // const fork_pos = [6, 7, 10, 11, 14, 15];
-
+  if (num > 9 || num < 0) {
+    num = 0;
+  }
   const dig = [
     {
       id: 0,
