@@ -9,7 +9,7 @@ import { TbNumber } from "react-icons/tb";
 import Fun from "./Fun";
 
 const Toggle = () => {
-  const [clicked, setClicked] = useState(3);
+  const [clicked, setClicked] = useState(0);
   const opt = [<IoHomeSharp />, <FaClock />, <TbNumber />, <MdSmartToy />];
   return (
     <div>
